@@ -388,13 +388,6 @@ body.plain #veil, body.plain #gl, body.plain #sound, body.plain #who, body.plain
 #plain .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 34px; }
 #plain a { display: inline-block; padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; color: #fff; text-decoration: none; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); }
 #plain a.pri { background: var(--accent); color: #1a0f0a; border-color: transparent; }
-#plain .works { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-bottom: 30px; }
-#plain article { border-radius: 16px; overflow: hidden; padding-bottom: 14px; background: rgba(14, 16, 26, 0.6); border: 1px solid rgba(222, 168, 92, 0.3); }
-#plain article img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; }
-#plain article > :not(img) { margin-left: 16px; margin-right: 16px; }
-#plain article small { display: block; margin-top: 14px; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
-#plain article h2 { margin-top: 4px; margin-bottom: 6px; font-size: 19px; }
-#plain article p { margin-top: 0; margin-bottom: 10px; font-size: 14px; line-height: 1.5; color: rgba(255, 255, 255, 0.78); }
 body:not(.ready) #sound { display: none; }
 #card .art .drawn.hasbadge img.badge { width: auto; height: 78%; object-fit: contain; border-radius: 50%; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); }
 #os .notes .wig .star.hasbadge { width: 64px; height: 64px; background: none; } #os .notes .wig .star.hasbadge img { width: 100%; height: 100%; border-radius: 50%; display: block; }
@@ -449,7 +442,6 @@ body:not(.ready) #sound { display: none; }
 #label { border-radius: 4px; font-family: var(--disp); letter-spacing: 0.1em; color: var(--cream); background: rgba(24, 16, 10, 0.86); border: 1px solid rgba(222, 168, 92, 0.6); }
 #veil { background: linear-gradient(180deg, #0b0d1c 0%, #1c1638 45%, #3a2260 78%, #6a3a6a 100%); }
 #veil .role { color: var(--brass); }
-#plain article, #plain a { border-radius: 6px; }
 @media (max-width: 700px) { #card h2 { font-size: 19px; } #hello h2 { font-size: 21px; white-space: normal; } #who b { font-size: 14px; } }
 
 /* ------------------------------------------------------------------ arrival (2026-11-15): the name stands alone, centred low over the dark floor,
@@ -478,11 +470,6 @@ body:not(.met) #tags { opacity: 0 !important; }
 
 /* round 2 fixes (2026-11-15) */
 /* plain page: pieces without key art get a tile, so every card has a picture */
-#plain article .tile { aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--tile, linear-gradient(160deg, #1c2340, #3a2260)); }
-#plain article .tile img.badge { width: auto; height: 78%; aspect-ratio: 1; border-radius: 50%; background: #fff; object-fit: contain; }
-#plain article .tile img.logo { width: 15%; height: auto; aspect-ratio: 1; border-radius: 8px; object-fit: cover; }
-#plain article .tile svg { width: 34%; stroke: #f4dfb6; fill: none; stroke-width: 1.6; stroke-linecap: round; }
-#plain article > .tile { margin-left: 0; margin-right: 0; }
 /* phone: Previous / Next stay in reach when a card is taller than the sheet */
 @media (max-width: 700px) { #card .nav { position: sticky; bottom: 0; margin: 0 !important; padding: 12px 18px; background: #1d140d; } }
 /* R1: on large screens the card and its words grow with the screen; it was a fifth of the width with 10 px labels */
@@ -507,8 +494,6 @@ body.wake #intro, body.wake #how { opacity: 0 !important; transition-delay: 0s !
 #card .story .st span { display: block; margin-top: 3px; font-size: 13.5px; line-height: 1.5; color: rgba(255, 244, 226, 0.82); }
 @media (max-width: 700px) { #card .wins, #card .story { margin-left: 18px; margin-right: 18px; } #card { max-height: 56vh; padding-bottom: 0; } #card .art { aspect-ratio: 3/1; } }
 @media (max-width: 700px) { #card .art .logorow { justify-content: flex-start; padding-left: 16px; gap: 9px; } #card .art .logorow img { width: 44px; height: 44px; border-radius: 11px; } }
-#plain article .wins { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
-#plain article .wins span { padding: 4px 8px; border-radius: 4px; font-size: 11.5px; font-weight: 600; color: #ffe9bf; background: rgba(222, 168, 92, 0.16); border: 1px solid rgba(222, 168, 92, 0.6); }
 /* R9: the tour's linking line, above the card's heading */
 #card .lead { margin-bottom: 12px; padding-left: 11px; border-left: 2px solid var(--brass); font-size: 14px; line-height: 1.45; font-style: italic; color: var(--cream); }
 /* Previous / Next always stay in reach, whatever the card holds (results, story, tour line) */
@@ -729,4 +714,71 @@ body.met #mood.on:hover, body.met #mood.on:focus-within, body.met #sound.show:ho
   #card .art { aspect-ratio: 16/3.4; margin-bottom: 10px; }
   body:has(#card.open) #who { opacity: 0; pointer-events: none; }
   #card .nav button, #cta .hello, #nav button { min-height: 40px; }
+}
+
+/* ------------------------------------------------------------------ the short version, rebuilt 2026-11-29 (visual audit V8)
+   One glance: who she is, five results, where to go; then the five games as pictures, one voice, the three other pieces.
+   Built by fallback() in boot.js from content.js. It used to be eight full cards under a header (about 4,300 px on a phone). */
+html.plain { overflow: auto; height: auto; min-height: 100%; } /* the room locks scrolling on <html>; without this the short version could not be scrolled (found by Ham, 2026-11-29) */
+#plain { max-width: 1000px; padding: clamp(26px, 5vh, 56px) 22px 64px; }
+#plain .top { display: flex; align-items: center; gap: 22px; }
+#plain .top img.me { flex: none; width: 112px; height: 112px; margin: 0; }
+#plain .top h1 { margin-top: 8px; font-size: clamp(34px, 6.4vw, 64px); }
+#plain .top .role { margin-top: 8px; }
+#plain > .line { max-width: 640px; }
+#plain .proof { display: grid; grid-template-columns: repeat(5, 1fr); margin: 26px 0 0; border-top: 1px solid rgba(222, 168, 92, 0.45); border-bottom: 1px solid rgba(222, 168, 92, 0.45); }
+#plain .proof div { padding: 16px 10px 15px; text-align: center; border-left: 1px solid rgba(222, 168, 92, 0.22); }
+#plain .proof div:first-child { border-left: 0; }
+#plain .proof b { display: block; font-family: var(--disp); font-weight: 700; font-size: clamp(24px, 3.4vw, 38px); line-height: 1; color: #ffe2ad; }
+#plain .proof span { display: block; margin-top: 8px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(244, 223, 182, 0.8); }
+#plain .links { margin: 22px 0 34px; }
+#plain .links a { padding: 12px 18px; }
+#plain .games { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+#plain a.game { position: relative; display: block; padding: 0; overflow: hidden; aspect-ratio: 1/1; border-radius: 8px; text-transform: none; letter-spacing: 0; background: #14132c; border: 1px solid rgba(222, 168, 92, 0.45); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4); }
+#plain a.game:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+#plain a.game img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+#plain a.game.icon img { object-fit: contain; padding: 8% 0 34%; }
+#plain a.game.icon::before { content: ""; position: absolute; inset: -20%; background: var(--img) center/cover; filter: blur(26px) brightness(0.75); }
+#plain a.game:hover img, #plain a.game:focus-visible img { transform: scale(1.04); }
+#plain a.game .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 56px 14px 12px; background: linear-gradient(180deg, rgba(10, 8, 18, 0) 0%, rgba(10, 8, 18, 0.9) 42%, rgba(10, 8, 18, 0.97) 100%); }
+#plain a.game small { display: block; font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass); }
+#plain a.game b { display: block; margin-top: 3px; font-family: var(--disp); font-weight: 600; font-size: 17px; letter-spacing: 0.02em; color: #fff; }
+#plain a.game em { display: block; margin-top: 5px; font-style: normal; font-size: 12.5px; font-weight: 500; line-height: 1.35; color: #ffe9bf; }
+#plain a.game:first-child b { font-size: clamp(20px, 2.8vw, 30px); }
+#plain a.game:first-child em { font-size: 14px; }
+#plain .quote { display: flex; align-items: center; gap: 18px; margin: 30px 0; padding: 20px 22px; border-radius: 8px; background: var(--panel); border: 1px solid rgba(222, 168, 92, 0.35); }
+#plain .quote img { flex: none; width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid var(--brass); }
+#plain .quote blockquote { margin: 0; font-size: clamp(16px, 1.9vw, 20px); font-weight: 500; line-height: 1.45; color: #fff; }
+#plain .quote figcaption { margin-top: 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass); }
+#plain .also { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 40px; }
+#plain a.row { display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; text-transform: none; letter-spacing: 0; }
+#plain a.row .tile { flex: none; width: 62px; height: 62px; border-radius: 6px; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; align-content: center; gap: 3px; background: var(--tile, linear-gradient(160deg, #1c2340, #3a2260)); }
+#plain a.row .tile img.pic { width: 100%; height: 100%; object-fit: cover; }
+#plain a.row .tile img.badge { width: 84%; height: 84%; border-radius: 50%; background: #fff; object-fit: contain; }
+#plain a.row .tile img.logo { width: 17px; height: 17px; border-radius: 4px; object-fit: cover; }
+#plain a.row small { display: block; font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass); }
+#plain a.row b { display: block; margin-top: 3px; font-family: var(--disp); font-weight: 600; font-size: 14.5px; line-height: 1.25; color: #fff; }
+#plain .end { text-align: center; padding-top: 30px; border-top: 1px solid rgba(222, 168, 92, 0.3); }
+#plain .end h2 { margin: 0; font-family: var(--disp); font-weight: 600; font-size: clamp(24px, 3.6vw, 36px); color: #fff; }
+#plain .end p { margin: 10px auto 20px; max-width: 520px; font-size: 16px; line-height: 1.5; color: rgba(255, 255, 255, 0.82); }
+@media (max-width: 700px) {
+  #plain { padding: 22px 16px 48px; }
+  #plain .top { gap: 14px; } #plain .top img.me { width: 76px; height: 76px; }
+  #plain .top .status { font-size: 10px; letter-spacing: 0.06em; } #plain .top .role { font-size: 10.5px; letter-spacing: 0.12em; }
+  #plain > .line { margin-top: 14px; font-size: 16px; }
+  #plain .proof { grid-template-columns: repeat(6, 1fr); margin-top: 16px; }
+  #plain .proof div { grid-column: span 2; padding: 12px 4px 11px; }
+  #plain .proof div:nth-child(n+4) { grid-column: span 3; border-top: 1px solid rgba(222, 168, 92, 0.22); } #plain .proof div:nth-child(4) { border-left: 0; }
+  #plain .proof span { font-size: 9.5px; letter-spacing: 0.1em; margin-top: 6px; }
+  #plain .links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0 22px; } #plain .links a { text-align: center; padding: 13px 8px; }
+  #plain .links a.pri { grid-column: span 2; }
+  #plain .games { grid-template-columns: 1fr 1fr; gap: 10px; }
+  /* phone: the words sit under the picture, so the picture stays whole */
+  #plain a.game, #plain a.game:first-child { grid-row: auto; aspect-ratio: auto; background: rgb(12, 10, 20); }
+  #plain a.game img { position: relative; display: block; height: auto; aspect-ratio: 16/10; } #plain a.game:first-child img { aspect-ratio: 16/9; }
+  #plain a.game.icon img { padding: 7% 0; }
+  #plain a.game .cap { position: relative; display: block; padding: 9px 10px 11px; background: rgba(10, 8, 18, 0.9); }
+  #plain a.game b { font-size: 14.5px; } #plain a.game em { font-size: 11.5px; } #plain a.game:first-child b { font-size: 19px; } #plain a.game:first-child em { font-size: 13px; }
+  #plain .quote { margin: 22px 0; padding: 16px; gap: 14px; align-items: flex-start; } #plain .quote img { width: 48px; height: 48px; }
+  #plain .also { grid-template-columns: 1fr; gap: 8px; margin-bottom: 30px; }
 }
