@@ -28,7 +28,7 @@
 /* ===== design system (2026-12-07): one set of values for the whole page ===== */
 :root{
 /* ground and text */
---bg:#0e0b20;--bg-deep:#0b0918;--hi:#f6f1ff;--cream:#ece5ff;--mute:#b9addb;--ink:#1c1530;
+--bg:#0e0b20;--bg-deep:#0b0918;--hi:#f6f1ff;--cream:#ece5ff;--mute:#b9addb;--allies-ink:#5b4a35;--ink:#1c1530;
 /* accents: lavender is the brand line, gold means selected or current, cyan is the system voice */
 --lav:#c4acf0;--lav-hi:#e3d6ff;--gold:#ffd27a;--cyan:#9fe7ff;--mint:#8ff0c4;--mint-hi:#bff5d4;--rose:#ffa8d8;--red:#ff8f8f;--amber:#ffb38a;
 --gold-tint:rgba(255,210,122,.07);--gold-line:rgba(255,210,122,.45);
@@ -181,9 +181,10 @@ blockquote{border-left:3px solid var(--lav);padding:6px 0 6px 20px;font:italic 6
 .q strong{font-style:italic;font-weight:500;background:linear-gradient(transparent 60%,rgba(196,172,240,.55) 60%)}
 .who{display:flex;align-items:center;gap:12px}
 .who img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #6a4fb0}
-.name{font:700 13px var(--f-title);letter-spacing:.12em;text-transform:uppercase}
-.nrole{font-size:13px;line-height:1.35;color:#5b4a35}
-.rel{font:400 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:#5b4a35}
+.name{font-family:var(--f-title);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.nrole{font-size:13px;line-height:1.35;color:var(--allies-ink)}
+#recommendations .wrap{font-size:16px}
+.rel{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--allies-ink)}
 
 /* ----- Side quest ----- */
 .sound{padding:28px 30px 30px}
