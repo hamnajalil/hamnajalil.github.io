@@ -535,6 +535,85 @@ dialog::backdrop{background:rgba(6,4,16,.8);backdrop-filter:blur(3px)}
 @media (max-width:1000px){.orcol{display:contents}.orfig{order:0}.o0{order:1}.o1{order:2}.o2{order:3}.o3{order:4}}
 @media (max-width:700px){.orsvg text{font-size:20.5px}.orsvg .rnt{font-size:19px}.orr{grid-template-columns:1fr;gap:16px}.orcol{gap:12px}.orc summary{padding:12px 14px 12px 16px}.orc p{padding:0 14px 14px 70px}.orhint{font-size:12px}}
 @media (prefers-reduced-motion:reduce){.orr .dr,.orr .dg,.orsvg .pt,.orc,.orc::before,.orc .rn{transition:none!important}}
+
+/* ===== Achievements + Campaign (published 2026-12-07) ===== */
+.cjob,.trp,.scroll{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+[data-pp][hidden]{display:block;height:0;margin:0;padding:0;border:0;overflow:hidden;box-shadow:none}
+/* ----- Campaign ----- */
+.camp{display:flex;flex-direction:column;gap:18px}
+.cline{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cline::before{content:"";position:absolute;left:16%;right:16%;top:29px;height:2px;background:linear-gradient(90deg,rgba(196,172,240,.25),rgba(255,210,122,.7));z-index:0}
+.cline li{position:relative;z-index:1}
+.cst{width:100%;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 6px 10px;margin:0;border:0;background:none;color:var(--cream);font:inherit;text-align:center;cursor:pointer;border-radius:14px}
+.cdot{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#120d28;border:2px solid rgba(196,172,240,.45);box-shadow:0 0 0 5px #0e0b20;overflow:hidden;transition:border-color .3s ease,box-shadow .3s ease}
+.cdot img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.cyr{margin-top:6px;font:700 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.cst b{font:700 14.5px/1.25 var(--cz);color:var(--hi);text-wrap:balance}.cst small{font:600 12.5px var(--sg);color:var(--mute)}
+.cst:hover .cdot{border-color:#c4acf0}
+.cst.on .cdot{border-color:var(--gold);box-shadow:0 0 0 5px #0e0b20,0 0 0 7px rgba(255,210,122,.45),0 0 26px rgba(255,210,122,.45)}
+.cst.on .cyr{color:var(--gold)}
+.cst:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.cjob{position:relative;padding:24px 26px;overflow:hidden}
+.cjob::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.75}
+.cjob.on{animation:tpIn .28s ease}
+.cjh{display:flex;align-items:center;gap:16px}
+.cjl{flex:none;width:64px;height:64px;border-radius:16px;overflow:hidden;box-shadow:0 0 0 3px #0e0b20,0 0 0 4.5px rgba(255,210,122,.5)}
+.cjl img{width:100%;height:100%;object-fit:cover}
+.cwhen{margin:0;font:700 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.cwhen .active{margin-left:8px;padding:2px 8px;border-radius:999px;background:rgba(142,240,180,.14);border:1px solid rgba(142,240,180,.5);color:#bff5d4}
+.cjh h3{margin:4px 0 2px;font:700 clamp(20px,2vw,26px)/1.2 var(--cz);color:var(--hi)}.cjh .co{margin:0;font:600 14px var(--sg);color:var(--mute)}
+.cnums{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cnums li{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:14px;background:rgba(10,8,24,.55);border:1px solid rgba(255,210,122,.22)}
+.cnums b{font:700 clamp(28px,3vw,40px)/1 var(--cz);color:#fff;text-shadow:0 0 24px rgba(255,210,122,.35)}.cnums span{font:600 13px/1.35 var(--sg);color:var(--mute)}
+.cgw{display:flex;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}.cgw .einl{margin:0}
+.cgames{list-style:none;margin:0;padding:0;display:flex;gap:10px;flex-wrap:wrap}
+.cgames a{display:flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:10px;border:1px solid rgba(196,172,240,.3);background:rgba(10,8,24,.5);color:#f4efff;font:700 12.5px var(--sg);text-decoration:none}
+.cgames a:hover,.cgames a:focus-visible{border-color:var(--gold)}
+.cgames img{width:56px;height:32px;border-radius:6px;object-fit:cover;background:#0b0918}.cgames img.contain{object-fit:contain}
+.cmore{margin-top:14px}.cmore summary{display:inline-flex;cursor:pointer;list-style:none;font:700 13px var(--sg);color:var(--gold)}.cmore summary::-webkit-details-marker{display:none}
+.cmore .m2{display:none}.cmore[open] .m1{display:none}.cmore[open] .m2{display:inline}
+.cmore .bul{margin:12px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font:400 14.5px/1.5 var(--sg);color:var(--cream)}
+.ctags{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.ctags li{padding:3px 10px;border-radius:999px;border:1px solid rgba(196,172,240,.3);font:600 12px var(--sg);color:var(--mute)}
+/* ----- Achievements: trophy case ----- */
+.trophy{display:flex;flex-direction:column;gap:16px}
+.tcase{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.tro{width:100%;display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 4px 10px;margin:0;border:0;border-radius:14px;background:none;color:var(--cream);font:inherit;cursor:pointer;text-align:center}
+.tmed{position:relative;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--rc) 30%,#1c1440),#120d28 72%);border:2.5px solid var(--rc);box-shadow:0 0 0 5px rgba(14,11,32,.92),0 0 0 7px color-mix(in srgb,var(--rc) 30%,transparent),0 0 20px color-mix(in srgb,var(--rc) 30%,transparent);transition:background .25s ease,box-shadow .25s ease,transform .25s ease}
+.tmed::after{content:"";position:absolute;inset:-12px;border-radius:50%;background:repeating-conic-gradient(color-mix(in srgb,var(--rc) 55%,transparent) 0 2deg,transparent 2deg 15deg);-webkit-mask:radial-gradient(circle,transparent 46px,#000 47px,#000 51px,transparent 52px);mask:radial-gradient(circle,transparent 46px,#000 47px,#000 51px,transparent 52px);opacity:.7}
+.tmed svg{width:34px;height:34px;fill:none;stroke:var(--rc);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ttier{margin-top:8px;font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--rc)}
+.tro b{font:700 13.5px/1.2 var(--cz);color:var(--hi);text-wrap:balance}
+.tro:hover .tmed{background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--rc) 50%,#1c1440),#120d28 78%)}
+.tro.on .tmed{transform:scale(1.08);background:radial-gradient(circle at 50% 35%,#fff,var(--rc) 62%);box-shadow:0 0 0 5px rgba(14,11,32,.92),0 0 0 8px var(--rc),0 0 30px var(--rc)}
+.tro.on .tmed svg{stroke:#140d2a;stroke-width:2}
+.tro:focus-visible{outline:2px solid var(--rc);outline-offset:2px}
+.trp{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;padding:22px 28px;overflow:hidden;border-color:color-mix(in srgb,var(--rc) 45%,transparent)}
+.trp::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--rc),transparent)}
+.trp.on{animation:tpIn .28s ease}
+.tbig{margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:170px}
+.tbig b{font:700 clamp(40px,4.4vw,60px)/1 var(--cz);color:#fff;text-shadow:0 0 30px color-mix(in srgb,var(--rc) 60%,transparent)}
+.tbig span{font:700 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--rc)}
+.ttl{margin:0}.ttl span{font:700 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--rc)}
+.trp h3{margin:4px 0 6px;font:700 clamp(20px,2vw,26px)/1.2 var(--cz);color:var(--hi)}.trp p:last-child{margin:0;font:400 15px/1.55 var(--sg);color:var(--cream)}
+.scrolls{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.scroll{height:100%;display:flex;flex-direction:column;gap:5px;padding:14px 16px;color:var(--cream);text-decoration:none;transition:border-color .25s ease}
+.scroll:hover,.scroll:focus-visible{transform:none;border-color:var(--gold)}
+.scroll img{width:34px;height:34px;border-radius:8px}
+.scroll .by{font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.scroll .ct{font:700 14px/1.3 var(--cz);color:var(--hi)}.scroll .when{margin-top:auto;font:700 12px var(--sg);color:var(--gold)}
+.trophy+.rule{margin:20px 0 12px}
+
+.cnums{gap:0;margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,210,122,.28)}
+.cnums li{padding:0 18px;border:0;border-left:1px solid rgba(196,172,240,.22);border-radius:0;background:none}
+.cnums li:first-child{padding-left:0;border-left:0}
+@media (max-width:1000px){.tcase{grid-template-columns:repeat(3,minmax(0,1fr))}.scrolls{grid-template-columns:repeat(5,minmax(190px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.scroll{scroll-snap-align:start}}
+@media (max-width:700px){
+ .cline{gap:6px}.cline::before{top:22px}.cdot{width:44px;height:44px}.cdot img{width:34px;height:34px}.cst small{display:none}.cyr{font-size:11px;letter-spacing:.04em}.cst b{display:none}.cline{margin-bottom:-6px}
+ .cgw{gap:8px}.cgames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:6px}.cgames a{flex-direction:column;align-items:stretch;gap:4px;padding:4px 4px 6px;font-size:11.5px;text-align:center}.cgames img{width:100%;height:auto;aspect-ratio:16/9}
+ .cjob{padding:18px 16px}.cjl{width:48px;height:48px;border-radius:12px}.cnums{grid-template-columns:repeat(3,minmax(0,1fr))}.cnums li{padding:0 8px}.cnums li:first-child{padding-left:0}.cnums b{font-size:22px}.cnums span{font-size:11.5px}
+ .tcase{gap:4px}.tmed{width:60px;height:60px}.tmed::after{inset:-9px;-webkit-mask:radial-gradient(circle,transparent 35px,#000 36px,#000 39px,transparent 40px);mask:radial-gradient(circle,transparent 35px,#000 36px,#000 39px,transparent 40px)}.tmed svg{width:26px;height:26px}.tro b{font-size:12px}
+ .trp{grid-template-columns:1fr;gap:10px;padding:18px 16px}.tbig{flex-direction:row;align-items:baseline;gap:10px}
+}
+@media (prefers-reduced-motion:reduce){.cjob.on,.trp.on{animation:none}.tmed,.cdot{transition:none}}
 </style>
 </head>
 <body>
@@ -613,29 +692,10 @@ dialog::backdrop{background:rgba(6,4,16,.8);backdrop-filter:blur(3px)}
   <div class="wrap">
     <div class="buoy" aria-hidden="true">2</div>
     <header class="stop-head"><h2 id="h-experience">Campaign</h2><p class="stop-sub">Where I have worked, 2022 to today.</p></header>
-    <ol class="current">
-      <li class="card role">
-        <div class="role-top"><img src="assets/logos/revolving-games.jpg" alt="" width="44" height="44" loading="lazy"><p class="when">2023 to present <span class="active">Active</span></p></div>
-        <h3>Associate Product Manager</h3>
-        <p class="co">Revolving Games, Inc.</p>
-        <ul class="bul"><li>Co-owned the full product roadmap with the Game Director: defining priorities, milestones, and feature rollouts while managing scope-vs-budget tradeoffs across live AAA production.</li><li>Built production pipelines that improved delivery predictability by ~40% across distributed global teams.</li><li>Led sprint planning and ceremonies across North America, South America, and Europe time zones simultaneously.</li><li>Contributed to the 700K+ install RCADE Web3 gaming ecosystem across multiple titles.</li><li>Collaborated within a 50+ cross-functional team spanning engineering, art, design, and QA, aligning stakeholder expectations from executive leadership to individual contributors.</li></ul>
-        <ul class="chips small"><li>Roadmapping</li><li>Live Ops</li><li>Web3</li><li>Agile</li><li>50+ Team</li><li>Multi-TZ</li><li>Stakeholder Mgmt</li><li>Scope/Budget</li></ul>
-      </li>
-      <li class="card role">
-        <div class="role-top"><img src="assets/logos/frag-games.jpg" alt="" width="44" height="44" loading="lazy"><p class="when">2022 to 2023</p></div>
-        <h3>Technical Project Manager / Producer</h3>
-        <p class="co">FRAG Games</p>
-        <ul class="bul"><li>Led Agile ceremonies and backlog refinement: sprint velocity increased by 30% within 3 months.</li><li>Maintained 95% milestone adherence rate through proactive risk management and dependency tracking.</li><li>Improved player retention by 25% via a systematic UI/UX iteration and feedback loop process.</li><li>Reduced project overhead by 15% through structured tracking, reporting, and process standardisation.</li></ul>
-        <ul class="chips small"><li>Agile/Scrum</li><li>Sprint Planning</li><li>Risk Mgmt</li><li>UI/UX</li><li>Jira</li></ul>
-      </li>
-      <li class="card role">
-        <div class="role-top"><img src="assets/logos/computing-solutions.jpg" alt="" width="44" height="44" loading="lazy"><p class="when">Jan to Mar 2022</p></div>
-        <h3>Technical Project Coordinator</h3>
-        <p class="co">Computing Solutions (Pvt) Ltd.</p>
-        <ul class="bul"><li>Produced technical and functional design documentation to align cross-team understanding and reduce ambiguity.</li><li>Conducted ERP system training across 4 departments, accelerating user adoption by 60% within the first quarter.</li><li>Analysed existing workflows to identify and recommend targeted ERP process improvements.</li></ul>
-        <ul class="chips small"><li>ERP</li><li>Documentation</li><li>Training</li><li>Process</li></ul>
-      </li>
-    </ol>
+    <div class="camp" data-pickset data-start="2">
+      <ol class="cline" role="tablist" aria-label="Career stages, oldest to current"><li><button type="button" class="cst" role="tab" id="cst-0" data-pk="0" aria-controls="job-0"><span class="cdot"><img src="assets/logos/computing-solutions.jpg" alt="" width="44" height="44" loading="lazy"></span><span class="cyr">Jan to Mar 2022</span><b>Technical Project Coordinator</b><small>Computing Solutions (Pvt) Ltd.</small></button></li><li><button type="button" class="cst" role="tab" id="cst-1" data-pk="1" aria-controls="job-1"><span class="cdot"><img src="assets/logos/frag-games.jpg" alt="" width="44" height="44" loading="lazy"></span><span class="cyr">2022 to 2023</span><b>Technical Project Manager / Producer</b><small>FRAG Games</small></button></li><li><button type="button" class="cst now" role="tab" id="cst-2" data-pk="2" aria-controls="job-2"><span class="cdot"><img src="assets/logos/revolving-games.jpg" alt="" width="44" height="44" loading="lazy"></span><span class="cyr">2023 to present</span><b>Associate Product Manager</b><small>Revolving Games, Inc.</small></button></li></ol>
+      <div class="cpanels"><article class="cjob" id="job-0" data-pp="0" role="tabpanel" aria-labelledby="cst-0" hidden="until-found"><header class="cjh"><span class="cjl"><img src="assets/logos/computing-solutions.jpg" alt="" width="64" height="64" loading="lazy"></span><div><p class="cwhen">Jan to Mar 2022</p><h3>Technical Project Coordinator</h3><p class="co">Computing Solutions (Pvt) Ltd.</p></div></header><ul class="cnums"><li><b>60%</b><span>faster user adoption</span></li><li><b>4</b><span>departments trained</span></li></ul><details class="cmore"><summary><span class="m1">Read more ▾</span><span class="m2">Close ▴</span></summary><ul class="bul"><li>Produced technical and functional design documentation to align cross-team understanding and reduce ambiguity.</li><li>Conducted ERP system training across 4 departments, accelerating user adoption by 60% within the first quarter.</li><li>Analysed existing workflows to identify and recommend targeted ERP process improvements.</li></ul><ul class="ctags"><li>ERP</li><li>Documentation</li><li>Training</li><li>Process</li></ul></details></article><article class="cjob" id="job-1" data-pp="1" role="tabpanel" aria-labelledby="cst-1" hidden="until-found"><header class="cjh"><span class="cjl"><img src="assets/logos/frag-games.jpg" alt="" width="64" height="64" loading="lazy"></span><div><p class="cwhen">2022 to 2023</p><h3>Technical Project Manager / Producer</h3><p class="co">FRAG Games</p></div></header><ul class="cnums"><li><b>+30%</b><span>sprint velocity within 3 months</span></li><li><b>95%</b><span>milestone adherence</span></li><li><b>+25%</b><span>player retention</span></li></ul><details class="cmore"><summary><span class="m1">Read more ▾</span><span class="m2">Close ▴</span></summary><ul class="bul"><li>Led Agile ceremonies and backlog refinement: sprint velocity increased by 30% within 3 months.</li><li>Maintained 95% milestone adherence rate through proactive risk management and dependency tracking.</li><li>Improved player retention by 25% via a systematic UI/UX iteration and feedback loop process.</li><li>Reduced project overhead by 15% through structured tracking, reporting, and process standardisation.</li></ul><ul class="ctags"><li>Agile/Scrum</li><li>Sprint Planning</li><li>Risk Mgmt</li><li>UI/UX</li><li>Jira</li></ul></details></article><article class="cjob" id="job-2" data-pp="2" role="tabpanel" aria-labelledby="cst-2"><header class="cjh"><span class="cjl"><img src="assets/logos/revolving-games.jpg" alt="" width="64" height="64" loading="lazy"></span><div><p class="cwhen">2023 to present <span class="active">Active</span></p><h3>Associate Product Manager</h3><p class="co">Revolving Games, Inc.</p></div></header><ul class="cnums"><li><b>~40%</b><span>more predictable delivery</span></li><li><b>700K+</b><span>installs across the RCADE ecosystem</span></li><li><b>50+</b><span>person cross-functional team</span></li></ul><div class="cgw"><p class="einl">Games here</p><ul class="cgames"><li><a href="#quest-phoenix"><img src="assets/quests/skyborne-phoenix-flight-still.webp" alt="" width="96" height="54" loading="lazy"><span>Phoenix Flight</span></a></li><li><a href="#quest-rcade"><img src="assets/quests/rcade-network-icon.webp" alt="" width="96" height="54" loading="lazy" class="contain"><span>RCADE Network</span></a></li><li><a href="#quest-genesis"><img src="assets/quests/skyborne-genesis-art.webp" alt="" width="96" height="54" loading="lazy"><span>Skyborne Genesis</span></a></li></ul></div><details class="cmore"><summary><span class="m1">Read more ▾</span><span class="m2">Close ▴</span></summary><ul class="bul"><li>Co-owned the full product roadmap with the Game Director: defining priorities, milestones, and feature rollouts while managing scope-vs-budget tradeoffs across live AAA production.</li><li>Built production pipelines that improved delivery predictability by ~40% across distributed global teams.</li><li>Led sprint planning and ceremonies across North America, South America, and Europe time zones simultaneously.</li><li>Contributed to the 700K+ install RCADE Web3 gaming ecosystem across multiple titles.</li><li>Collaborated within a 50+ cross-functional team spanning engineering, art, design, and QA, aligning stakeholder expectations from executive leadership to individual contributors.</li></ul><ul class="ctags"><li>Roadmapping</li><li>Live Ops</li><li>Web3</li><li>Agile</li><li>50+ Team</li><li>Multi-TZ</li><li>Stakeholder Mgmt</li><li>Scope/Budget</li></ul></details></article></div>
+    </div>
   </div>
 </section>
 
@@ -769,14 +829,10 @@ dialog::backdrop{background:rgba(6,4,16,.8);backdrop-filter:blur(3px)}
   <div class="wrap">
     <div class="buoy" aria-hidden="true">6</div>
     <header class="stop-head"><h2 id="h-achievements">Achievements</h2><p class="stop-sub">Results, with a team behind every number.</p></header>
-    <ul class="badges">
-      <li class="card badge t-legendary"><span class="tier">Legendary · unlocked</span><p class="bignum"><b>$40M+</b><span>ecosystem</span></p><h3>ECosystem Architect</h3><p>Co-owned the production roadmap that drove a $40M+ venture-backed Web3 gaming ecosystem with $50M+ in in-game economic activity.</p></li>
-      <li class="card badge t-legendary"><span class="tier">Legendary · unlocked</span><p class="bignum"><b>4</b><span>continents</span></p><h3>COntinental Commander</h3><p>Led 50+ person cross-functional teams simultaneously across North America, South America, Europe, and Asia.</p></li>
-      <li class="card badge t-epic"><span class="tier">Epic · unlocked</span><p class="bignum"><b>700K+</b><span>installs</span></p><h3>SHipmaster</h3><p>Shipped production milestones across 5 titles totalling 700,000+ installs, spanning AAA, Web3, indie, and simulation genres.</p></li>
-      <li class="card badge t-epic"><span class="tier">Epic · unlocked</span><p class="bignum"><b>95%</b><span>on time</span></p><h3>CLockwork Producer</h3><p>Maintained 95% on-time milestone delivery rate across all productions, the result of proactive risk management, not luck.</p></li>
-      <li class="card badge t-epic"><span class="tier">Epic · unlocked</span><p class="bignum"><b>+30%</b><span>velocity</span></p><h3>VElocity Catalyst</h3><p>Redesigned sprint workflows and built custom Jira dashboards that increased sprint velocity by 30% and improved pipeline efficiency by 40%.</p></li>
-      <li class="card badge t-rare"><span class="tier">Rare · unlocked</span><p class="bignum"><b>2024</b><span>ambassador since</span></p><h3>WOmen In Games</h3><p>Selected as an International Women in Games Ambassador, advocating for equity, inclusion, and opportunity in the global gaming industry.</p></li>
-    </ul>
+    <div class="trophy" data-pickset data-start="0">
+      <ul class="tcase" role="tablist" aria-label="Achievements"><li><button type="button" class="tro" role="tab" id="tro-0" data-pk="0" aria-controls="trp-0" style="--rc:#ffb85c"><span class="tmed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7z"/><circle cx="12" cy="12" r="3"/><path d="M12 5v4M12 15v4M6 8.5l3.4 2M14.6 13.5l3.4 2M18 8.5l-3.4 2M9.4 13.5L6 15.5"/></svg></span><span class="ttier">Legendary</span><b>Ecosystem Architect</b></button></li><li><button type="button" class="tro" role="tab" id="tro-1" data-pk="1" aria-controls="trp-1" style="--rc:#ffb85c"><span class="tmed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><span class="ttier">Legendary</span><b>Continental Commander</b></button></li><li><button type="button" class="tro" role="tab" id="tro-2" data-pk="2" aria-controls="trp-2" style="--rc:#c98cff"><span class="tmed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M9 15l-3-3c1-4 5-9 13-9 0 8-5 12-9 13z"/><circle cx="15" cy="9" r="1.8"/></svg></span><span class="ttier">Epic</span><b>Shipmaster</b></button></li><li><button type="button" class="tro" role="tab" id="tro-3" data-pk="3" aria-controls="trp-3" style="--rc:#c98cff"><span class="tmed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><span class="ttier">Epic</span><b>Clockwork Producer</b></button></li><li><button type="button" class="tro" role="tab" id="tro-4" data-pk="4" aria-controls="trp-4" style="--rc:#c98cff"><span class="tmed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span class="ttier">Epic</span><b>Velocity Catalyst</b></button></li><li><button type="button" class="tro" role="tab" id="tro-5" data-pk="5" aria-controls="trp-5" style="--rc:#6fc8ff"><span class="tmed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M12 14.5V22M8.5 18.5h7"/></svg></span><span class="ttier">Rare</span><b>Women In Games</b></button></li></ul>
+      <div class="tpanels"><div class="trp" id="trp-0" data-pp="0" role="tabpanel" aria-labelledby="tro-0" style="--rc:#ffb85c"><p class="tbig"><b>$40M+</b><span>ecosystem</span></p><div><p class="ttl"><span>Legendary · unlocked</span></p><h3>Ecosystem Architect</h3><p>Co-owned the production roadmap that drove a $40M+ venture-backed Web3 gaming ecosystem with $50M+ in in-game economic activity.</p></div></div><div class="trp" id="trp-1" data-pp="1" role="tabpanel" aria-labelledby="tro-1" style="--rc:#ffb85c" hidden="until-found"><p class="tbig"><b>4</b><span>continents</span></p><div><p class="ttl"><span>Legendary · unlocked</span></p><h3>Continental Commander</h3><p>Led 50+ person cross-functional teams simultaneously across North America, South America, Europe, and Asia.</p></div></div><div class="trp" id="trp-2" data-pp="2" role="tabpanel" aria-labelledby="tro-2" style="--rc:#c98cff" hidden="until-found"><p class="tbig"><b>700K+</b><span>installs</span></p><div><p class="ttl"><span>Epic · unlocked</span></p><h3>Shipmaster</h3><p>Shipped production milestones across 5 titles totalling 700,000+ installs, spanning AAA, Web3, indie, and simulation genres.</p></div></div><div class="trp" id="trp-3" data-pp="3" role="tabpanel" aria-labelledby="tro-3" style="--rc:#c98cff" hidden="until-found"><p class="tbig"><b>95%</b><span>on time</span></p><div><p class="ttl"><span>Epic · unlocked</span></p><h3>Clockwork Producer</h3><p>Maintained 95% on-time milestone delivery rate across all productions, the result of proactive risk management, not luck.</p></div></div><div class="trp" id="trp-4" data-pp="4" role="tabpanel" aria-labelledby="tro-4" style="--rc:#c98cff" hidden="until-found"><p class="tbig"><b>+30%</b><span>velocity</span></p><div><p class="ttl"><span>Epic · unlocked</span></p><h3>Velocity Catalyst</h3><p>Redesigned sprint workflows and built custom Jira dashboards that increased sprint velocity by 30% and improved pipeline efficiency by 40%.</p></div></div><div class="trp" id="trp-5" data-pp="5" role="tabpanel" aria-labelledby="tro-5" style="--rc:#6fc8ff" hidden="until-found"><p class="tbig"><b>2024</b><span>ambassador since</span></p><div><p class="ttl"><span>Rare · unlocked</span></p><h3>Women In Games</h3><p>Selected as an International Women in Games Ambassador, advocating for equity, inclusion, and opportunity in the global gaming industry.</p></div></div></div>
+    </div>
     <h3 class="rule"><span>Certificates · each one links to its proof</span></h3>
     <ul class="scrolls">
       <li><a class="scroll" href="https://www.credly.com/badges/1a78d4b0-f0cd-4538-864f-be274ae61724/linked_in_profile" target="_blank" rel="noopener"><img src="assets/logos/google.jpg" alt="" width="40" height="40" loading="lazy"><span class="by">Google · Coursera</span><span class="ct">Project Management</span><span class="when">Issued Aug 2023 · Verify ↗</span></a></li>
@@ -982,7 +1038,7 @@ addEventListener('keydown',function(e){if(e.altKey||e.ctrlKey||e.metaKey)return;
 document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;var v=b.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1600);},function(){b.textContent='Select and copy';});});
 /* scroll reveals */
 if(!rm){document.documentElement.classList.add('anim');
-var sel='.stop .buoy,.stop .stop-head,.stop .prose>*,.stop .card,.stop .current>li,.stop .qsl,.stop .pearls ul>li,.stop .tmap,.stop .tinsp,.stop .bags>li,.stop .four>li,.stop .orc,.stop .badges>li,.stop .scrolls>li,.stop .note,.stop .sound,.stop .size,.stop .diag>div,.stop .p1c,.stop .p2,.stop .rule,.menu li';
+var sel='.stop .buoy,.stop .stop-head,.stop .prose>*,.stop .card,.stop .current>li,.stop .qsl,.stop .pearls ul>li,.stop .tmap,.stop .tinsp,.stop .bags>li,.stop .four>li,.stop .orc,.stop .camp,.stop .trophy,.stop .scrolls>li,.stop .note,.stop .sound,.stop .size,.stop .diag>div,.stop .p1c,.stop .p2,.stop .rule,.menu li';
 var els=[].slice.call(document.querySelectorAll(sel));els.forEach(function(el){var sib=[].slice.call(el.parentNode.children).filter(function(c){return els.indexOf(c)>=0;});el.style.setProperty('--d',Math.min(sib.indexOf(el),8)*80+'ms');el.classList.add('rv');});
 document.querySelectorAll('.stop .row').forEach(function(r){r.classList.add('rv');els.push(r);});
 var left=els.slice(),busy=false;function check(){busy=false;var lim=(scrollY+innerHeight>=document.documentElement.scrollHeight-8)?1e9:innerHeight*.92;left=left.filter(function(el){if(el.getBoundingClientRect().top<lim){el.classList.add('in');return false;}return true;});if(!left.length){removeEventListener('scroll',on);}}function on(){if(!busy){busy=true;requestAnimationFrame(check);}}addEventListener('scroll',on,{passive:true});addEventListener('resize',on);addEventListener('hashchange',on);check();}
@@ -1097,6 +1153,14 @@ var D=[].slice.call(O.querySelectorAll('.orc')).sort(function(x,y){return x.getA
 function sync(){var o=null;for(var i=D.length-1;i>=0;i--)if(D[i].open)o=i;var f=hov!==null?hov:o;if(f===null)O.removeAttribute('data-f');else O.setAttribute('data-f',f);D.forEach(function(d,k){d.classList.toggle('lit',k===f);});}
 D.forEach(function(d,k){d.addEventListener('mouseenter',function(){hov=k;sync();});d.addEventListener('mouseleave',function(){hov=null;sync();});d.addEventListener('focusin',function(){hov=k;sync();});d.addEventListener('focusout',function(){hov=null;sync();});d.addEventListener('toggle',function(){if(d.open)D.forEach(function(x){if(x!==d)x.open=false;});sync();});});
 O.addEventListener('click',function(ev){var a=ev.target.closest('.rng');if(!a)return;ev.preventDefault();var d=D[+a.getAttribute('data-o')];d.open=true;sync();var r=d.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight)d.scrollIntoView({block:'nearest',behavior:rm.matches?'auto':'smooth'});});})();
+
+/* one-at-a-time sets (Campaign, Achievements, Allies): tap or arrow keys pick; find-in-page opens the hidden one */
+(function(){document.querySelectorAll('[data-pickset]').forEach(function(S){var bs=[].slice.call(S.querySelectorAll('[data-pk]')),ps=[].slice.call(S.querySelectorAll('[data-pp]')),num=S.querySelector('.alnum'),cur=-1;
+function go(i,focus){cur=i;bs.forEach(function(b,k){var on=k===i;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;});ps.forEach(function(p,k){if(k===i){p.removeAttribute('hidden');p.classList.add('on');}else{p.setAttribute('hidden','until-found');p.classList.remove('on');}});if(num)num.textContent=i+1;if(focus)bs[i].focus();}
+bs.forEach(function(b,k){b.addEventListener('click',function(){go(k);});b.addEventListener('keydown',function(ev){var d=(ev.key==='ArrowRight'||ev.key==='ArrowDown')?1:(ev.key==='ArrowLeft'||ev.key==='ArrowUp')?-1:0;if(!d)return;ev.preventDefault();go((k+d+bs.length)%bs.length,true);});});
+ps.forEach(function(p,k){p.addEventListener('beforematch',function(){go(k);});});
+if(S.hasAttribute('data-swipe')){var x0=null,y0=0;S.addEventListener('touchstart',function(ev){x0=ev.touches[0].clientX;y0=ev.touches[0].clientY;},{passive:true});S.addEventListener('touchend',function(ev){if(x0===null)return;var dx=ev.changedTouches[0].clientX-x0,dy=ev.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)go((cur+(dx<0?1:-1)+bs.length)%bs.length);},{passive:true});}
+go(+(S.getAttribute('data-start')||0));});})();
 </script>
 </body>
 </html>
