@@ -203,7 +203,7 @@ blockquote{border-left:3px solid var(--lav);padding:6px 0 6px 20px;font:italic 6
 
 /* ----- one selected look: gold ring or border with a faint gold tint ----- */
 .classes [aria-checked="true"],.size[aria-pressed="true"]{border-color:var(--gold);background:var(--gold-tint);box-shadow:0 0 0 1px var(--gold)}
-.cst.on,.tro.on{background:var(--gold-tint);box-shadow:inset 0 0 0 1px var(--gold-line)}
+.cst.on{background:var(--gold-tint);box-shadow:inset 0 0 0 1px var(--gold-line)}
 .classes [aria-checked="true"] small,.size[aria-pressed="true"] small{color:var(--cream)}
 
 /* ----- Press start ----- */
@@ -331,48 +331,47 @@ dialog::backdrop{background:rgba(6,4,16,.8);backdrop-filter:blur(3px)}
 
 /* skills v3: talent-screen tree + inspector, then the inventory */
 .stree{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:stretch}
-.tmap{position:relative;aspect-ratio:10/9;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--panel-sh);overflow:hidden;isolation:isolate;
- background:radial-gradient(38% 30% at 50% 92%,rgba(170,130,255,.34),transparent 70%),radial-gradient(34% 46% at 18% 42%,rgba(255,210,122,.12),transparent 70%),radial-gradient(30% 40% at 82% 50%,rgba(159,231,255,.12),transparent 70%),radial-gradient(22% 34% at 50% 40%,rgba(255,168,216,.1),transparent 70%),linear-gradient(180deg,#151030,var(--bg-deep) 80%)}
-.tmap::before{content:"";position:absolute;inset:10px;border:1px solid var(--line);opacity:.5;border-radius:var(--r-md);pointer-events:none;z-index:0}
-.tsky{position:absolute;inset:0;z-index:0;opacity:.8;background:radial-gradient(1px 1px at 12% 18%,#fff9,transparent),radial-gradient(1px 1px at 72% 12%,#fff8,transparent),radial-gradient(1.5px 1.5px at 92% 72%,#fff6,transparent),radial-gradient(1px 1px at 33% 86%,#fff6,transparent),radial-gradient(1px 1px at 61% 47%,#fff5,transparent),radial-gradient(1.5px 1.5px at 6% 62%,#fff5,transparent),radial-gradient(1px 1px at 42% 24%,#fff6,transparent),radial-gradient(1px 1px at 66% 28%,#fff5,transparent),radial-gradient(1.5px 1.5px at 28% 52%,#fff4,transparent),radial-gradient(1px 1px at 88% 22%,#fff6,transparent),radial-gradient(1px 1px at 78% 88%,#fff5,transparent),radial-gradient(1px 1px at 8% 90%,#fff5,transparent)}
-.tlines{position:absolute;inset:0;width:100%;height:100%;z-index:1;overflow:visible}.tlines.m{display:none}
-.tlines line{stroke:var(--bc);stroke-opacity:.5;stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke;transition:stroke-opacity .3s ease,stroke-width .3s ease}
-.tlines line.far{stroke-opacity:.3;stroke-width:1.5;stroke-dasharray:2 6}
-.tlines line.lit{stroke-opacity:1;stroke-width:5;filter:drop-shadow(0 0 5px var(--bc))}
-.tban{position:absolute;left:var(--x);top:var(--y);transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 16px 7px;border-radius:var(--r-sm);border:1px solid color-mix(in srgb,var(--bc) 55%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--bc) 20%,#16102e),#110c26);box-shadow:0 0 18px color-mix(in srgb,var(--bc) 18%,transparent);white-space:nowrap}
-.tban b{font:700 var(--fs-xs) var(--f-title);letter-spacing:.12em;text-transform:uppercase;color:var(--bc)}.tban small{font:600 var(--fs-lab) var(--f-mono);letter-spacing:var(--ls-lab);text-transform:uppercase;color:var(--mute)}
-.tcore{position:absolute;left:50%;top:90%;transform:translate(-50%,-50%);z-index:2;width:78px;height:78px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#c8b0ff 0,#6a46c8 55%,#2a1a5c 100%);border:2px solid var(--lav-hi);--ringc:var(--line-2);--glow:rgba(170,130,255,.6)}
-.tcore i{position:absolute;inset:-16px;border-radius:50%;border:1px dashed var(--line-2)}.tcore i+i{inset:-28px;border:1px solid var(--line);opacity:.6}
-.tcore span{font:700 var(--fs-xs) var(--f-title);letter-spacing:.14em;text-transform:uppercase;color:#160c30}
-.tfitkey{position:absolute;right:20px;bottom:14px;z-index:2;margin:0;font:600 var(--fs-lab) var(--f-mono);letter-spacing:var(--ls-lab);text-transform:uppercase;color:var(--gold)}
-.tn{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-29px);z-index:3;display:flex;flex-direction:column;align-items:center;gap:7px;width:150px;margin:0;padding:0;border:0;background:none;color:var(--cream);cursor:pointer;font:700 var(--fs-sm)/1.2 var(--f-body);text-align:center}
-.tn .med{position:relative;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--bc) 32%,#1c1440),#120d28 72%);border:2px solid var(--bc);--ringc:color-mix(in srgb,var(--bc) 40%,transparent);--glow:color-mix(in srgb,var(--bc) 30%,transparent);transition:background .25s ease,box-shadow .25s ease,transform .25s ease}
-.tn .med svg{width:27px;height:27px;fill:none;stroke:var(--bc);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s ease}
-.tn .star{display:none;position:absolute;right:-7px;top:-7px;width:22px;height:22px;border-radius:50%;place-items:center;background:#1a1236;border:1.5px solid var(--gold);font:400 var(--fs-xs)/1 var(--f-body);color:var(--gold)}
-.tn:has(i.fit) .star{display:grid}
-.tn .tl{max-width:150px;padding:1px 7px;border-radius:var(--r-sm);background:rgba(11,9,24,.78);text-wrap:balance;text-shadow:0 1px 2px #000,0 0 10px var(--bg-deep),0 0 4px var(--bg-deep)}
-.tn:hover .med{background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--bc) 55%,#1c1440),#120d28 78%)}
-.tn:focus-visible{outline:none}.tn:focus-visible .med{outline:2px solid var(--lav-hi);outline-offset:8px}
-.tn.on .med{transform:scale(1.12);background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--bc) 60%,#1c1440),#120d28 80%)}
-.tn.on .med svg{stroke:#fff;stroke-width:2}
-.tn.on{background:var(--gold-tint);box-shadow:inset 0 0 0 1px var(--gold-line);border-radius:var(--r-md);padding:8px 0;margin-top:-8px}
-.tn.on .med{border-color:var(--gold);background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--gold) 28%,#1c1440),#120d28 80%)}
-.tn.on .tl{color:var(--gold)}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .tinsp{display:flex;flex-direction:column;padding:24px 22px 22px}
 .tpanel{display:none}.tpanel.on{display:flex;flex-direction:column;animation:tpIn .28s ease}
 @keyframes tpIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.tp-hd{display:flex;align-items:center;gap:16px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
-.tp-med{flex:none;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#fff,var(--bc) 62%);border:2px solid var(--bc);--ringc:var(--bc);--glow:color-mix(in srgb,var(--bc) 50%,transparent)}
-.tp-med svg{width:36px;height:36px;fill:none;stroke:#140d2a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tp-hd{display:flex;align-items:center;gap:16px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.tp-med{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#fff,var(--bc) 62%);border:2px solid var(--bc);--ringc:var(--bc);--glow:color-mix(in srgb,var(--bc) 50%,transparent)}
+.tp-med svg{width:26px;height:26px;fill:none;stroke:#140d2a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tp-br{margin:0 0 4px;font:600 var(--fs-lab) var(--f-mono);letter-spacing:var(--ls-lab);text-transform:uppercase;color:var(--bc)}
-.tp-nm{margin:0;font:700 26px/1.15 var(--f-title);color:var(--hi)}
+.tp-nm{margin:0;font:700 22px/1.15 var(--f-title);color:var(--hi)}
 .tp-fit{display:none;margin:6px 0 0;font:700 var(--fs-sm) var(--f-body);color:var(--gold)}.tpanel:has(i.fit) .tp-fit{display:block}
 .tpanel .einl{display:block;margin:0 0 10px}
 .tp-q{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tp-q.one{grid-template-columns:1fr}
 .tq{display:flex;flex-direction:column;width:100%;height:100%;margin:0;padding:0;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line);background:var(--well);color:var(--cream);font:inherit;text-align:left;text-decoration:none;cursor:pointer;transition:border-color .25s ease,box-shadow .25s ease}
 .tq:hover,.tq:focus-visible{border-color:var(--bc);box-shadow:0 0 0 1px var(--bc),0 0 22px color-mix(in srgb,var(--bc) 30%,transparent)}
-.tq-fig{position:relative;overflow:hidden;aspect-ratio:16/9;background:radial-gradient(circle,color-mix(in srgb,var(--bc) 18%,#120d28),var(--bg-deep))}
-.tp-q.one .tq-fig{aspect-ratio:16/8;max-height:300px;width:100%}
+.tq-fig{position:relative;overflow:hidden;aspect-ratio:16/8;background:radial-gradient(circle,color-mix(in srgb,var(--bc) 18%,#120d28),var(--bg-deep))}
+.tp-q.one .tq-fig{aspect-ratio:auto;height:150px;width:100%}
 .tq-fig img{position:absolute;inset:0;box-sizing:border-box;width:100%;height:100%;object-fit:cover;display:block}.tq-fig img.contain{object-fit:contain;padding:8%}
 .tq-glyph{position:absolute;inset:0;display:grid;place-items:center}
 .tq-glyph svg{width:46px;height:46px;fill:none;stroke:var(--bc);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
@@ -381,20 +380,20 @@ dialog::backdrop{background:rgba(6,4,16,.8);backdrop-filter:blur(3px)}
 .tsib{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 12px 0 8px;border-radius:var(--r-pill);border:1px solid var(--line-2);background:rgba(40,32,80,.6);color:var(--hi);font:600 var(--fs-sm) var(--f-body);cursor:pointer}
 .tsib svg{width:16px;height:16px;fill:none;stroke:var(--bc);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .tsib:hover,.tsib:focus-visible{border-color:var(--lav-hi);background:rgba(70,56,130,.6)}
-.bags{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.bag{padding:16px;--ac:var(--bc)}
-.baghd{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.emb{flex:none;width:42px;height:42px;border-radius:var(--r-sm);display:grid;place-items:center;background:var(--well);border:1px solid color-mix(in srgb,var(--bc) 45%,transparent);box-shadow:inset 0 0 14px color-mix(in srgb,var(--bc) 22%,transparent)}
-.emb svg{width:21px;height:21px;fill:none;stroke:var(--bc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.baghd h4{margin:0;font:700 var(--fs-md) var(--f-title);letter-spacing:.04em;color:var(--hi)}.baghd p{margin:2px 0 0;font:600 var(--fs-sm) var(--f-body);color:var(--mute)}
-.items{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px}
-.items li{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:62px;padding:8px 4px 7px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--well);font:700 var(--fs-xs)/1.2 var(--f-body);color:var(--hi);text-align:center}
-.items li i{width:9px;height:9px;transform:rotate(45deg);background:var(--bc);box-shadow:0 0 8px var(--bc)}
-@media (max-width:1000px){.stree{grid-template-columns:1fr}.tmap{aspect-ratio:auto;height:min(720px,160vw)}.bags{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:700px){.tlines.d{display:none}.tlines.m{display:block}.tn,.tban{left:var(--mx);top:var(--my)}.tn{width:104px;font-size:var(--fs-xs);transform:translate(-50%,-22px)}.tn .tl{max-width:104px}.tn .med{width:44px;height:44px;border-width:2px}.tn .med svg{width:21px;height:21px}.tn .star{width:19px;height:19px;right:-8px;top:-8px}
- .tban{padding:5px 8px 6px}.tban b{font-size:var(--fs-lab);letter-spacing:.05em}.tban small{display:none}.tcore{top:93%;width:58px;height:58px}.tcore i{inset:-11px}.tcore i+i{inset:-20px}.tfitkey{left:12px;right:auto;bottom:10px;letter-spacing:.04em}
- .tinsp{padding:20px 16px 18px}.tp-med{width:60px;height:60px}.tp-med svg{width:28px;height:28px}.tp-q{grid-template-columns:1fr}.tq-fig,.tp-q.one .tq-fig{aspect-ratio:16/7}.bags{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.tlines line,.tn .med,.tq{transition:none!important}.tn.on .med{transform:none}.tpanel.on{animation:none}}
+
+
+
+
+
+
+
+
+
+
+@media (max-width:700px){
+
+ .tinsp{padding:20px 16px 18px}.tp-med{width:60px;height:60px}.tp-med svg{width:28px;height:28px}.tp-q{grid-template-columns:1fr}.tq-fig,.tp-q.one .tq-fig{aspect-ratio:16/7}}
+@media (prefers-reduced-motion:reduce){.tq{transition:none!important}.tpanel.on{animation:none}}
 
 /* playstyle: the orrery */
 .orr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr) minmax(0,1fr);gap:24px;align-items:center}
@@ -462,49 +461,95 @@ dialog::backdrop{background:rgba(6,4,16,.8);backdrop-filter:blur(3px)}
 .ctags{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 /* ----- Achievements: trophy case ----- */
 .trophy{display:flex;flex-direction:column;gap:16px}
-.tcase{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-.tro{width:100%;display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 4px 10px;margin:0;border:0;border-radius:var(--r-md);background:none;color:var(--cream);font:inherit;cursor:pointer;text-align:center}
-.tmed{position:relative;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--rc) 30%,#1c1440),#120d28 72%);border:2px solid var(--rc);--ringc:color-mix(in srgb,var(--rc) 40%,transparent);--glow:color-mix(in srgb,var(--rc) 30%,transparent);transition:background .25s ease,box-shadow .25s ease,transform .25s ease}
-.tmed::after{content:"";position:absolute;inset:-12px;border-radius:50%;background:repeating-conic-gradient(color-mix(in srgb,var(--rc) 55%,transparent) 0 2deg,transparent 2deg 15deg);-webkit-mask:radial-gradient(circle,transparent 46px,#000 47px,#000 51px,transparent 52px);mask:radial-gradient(circle,transparent 46px,#000 47px,#000 51px,transparent 52px);opacity:.7}
-.tmed svg{width:34px;height:34px;fill:none;stroke:var(--rc);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.ttier{margin-top:8px;color:var(--rc)}
-.tro b{font:700 var(--fs-md)/1.2 var(--f-title);color:var(--hi);text-wrap:balance}
-.tro:hover .tmed{background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--rc) 50%,#1c1440),#120d28 78%)}
-.tro.on .tmed{transform:scale(1.08);background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--rc) 60%,#1c1440),#120d28 80%)}
-.tro.on .tmed svg{stroke:#fff;stroke-width:2}
-.tro:focus-visible{outline:2px solid var(--lav-hi);outline-offset:2px}
+
+
+
+
+
+
+
+
+
+
+
 .trp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;padding:22px 28px;--ac:var(--rc)}
 .trp.on{animation:tpIn .28s ease}
 .tbig{margin:0;align-items:flex-start;min-width:170px}
 .tbig span{color:var(--rc)}
 .ttl{margin:0}.ttl span{color:var(--rc)}
 .trp h3{margin:4px 0 6px}.trp p:last-child{margin:0;font:400 var(--fs-md)/1.55 var(--f-body);color:var(--cream)}
-.scrolls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.scroll{height:100%;display:flex;flex-direction:column;gap:5px;padding:14px 16px;color:var(--cream);text-decoration:none;transition:border-color .25s ease}
-.scroll:hover,.scroll:focus-visible{border-color:var(--lav-hi)}
-.scroll img{width:34px;height:34px;border-radius:var(--r-sm);object-fit:cover}
+
+
+
+
 .scroll .ct{font:700 var(--fs-md)/1.3 var(--f-title);color:var(--hi)}.scroll .when{margin-top:auto;font:700 var(--fs-xs) var(--f-body);color:var(--gold)}
-.trophy+.rule{margin:20px 0 12px}
-@media (max-width:1000px){.tcase{grid-template-columns:repeat(3,minmax(0,1fr))}.scrolls{grid-template-columns:repeat(5,minmax(190px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.scroll{scroll-snap-align:start}}
+
+
 @media (max-width:700px){
  .cline{gap:6px}.cline::before{top:22px}.cdot{width:44px;height:44px}.cdot img{width:34px;height:34px}.cst small{display:none}.cyr{letter-spacing:.04em}.cst b{display:none}.cline{margin-bottom:-6px}
  .cgw{gap:8px}.cgames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:6px}.cgames a{flex-direction:column;align-items:stretch;gap:4px;padding:4px 4px 6px;font-size:var(--fs-xs);text-align:center}.cgames img{width:100%;height:auto;aspect-ratio:16/9}
  .cjob{padding:18px 16px}.cjl{width:48px;height:48px}.cnums li{padding:0 8px}.cnums li:first-child{padding-left:0}.cnums .stat b{font-size:22px}
- .tcase{gap:4px}.tmed{width:60px;height:60px}.tmed::after{inset:-9px;-webkit-mask:radial-gradient(circle,transparent 35px,#000 36px,#000 39px,transparent 40px);mask:radial-gradient(circle,transparent 35px,#000 36px,#000 39px,transparent 40px)}.tmed svg{width:26px;height:26px}.tro b{font-size:var(--fs-xs)}
+
  .trp{grid-template-columns:1fr;gap:10px;padding:18px 16px}.tbig{flex-direction:row;align-items:baseline;gap:10px}
 }
-@media (prefers-reduced-motion:reduce){.cjob.on,.trp.on{animation:none}.tmed,.cdot{transition:none}}
+@media (prefers-reduced-motion:reduce){.cjob.on,.trp.on{animation:none}.cdot{transition:none}}
+
+
+/* ----- round 2 (Ham: smaller, calmer, fewer decorations) ----- */
+/* Skills: compact picker of three branches beside the detail panel */
+.stree{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:22px;align-items:start}
+.tmap{display:flex;flex-direction:column;gap:14px;padding:18px 20px 16px}
+.tgrp{display:flex;flex-direction:column;gap:2px}
+.tgl{margin:0 0 4px;color:var(--bc)}
+.tn{display:flex;align-items:center;gap:10px;width:100%;margin:0;padding:4px 10px;border:1px solid transparent;border-radius:var(--r-sm);background:none;color:var(--cream);cursor:pointer;font:600 var(--fs-md)/1.3 var(--f-body);text-align:left}
+.tn .med{flex:none;display:grid;place-items:center;width:18px;height:18px}
+.tn .med svg{width:18px;height:18px;fill:none;stroke:var(--bc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tn .star{display:none;margin-left:-4px;font:400 var(--fs-sm)/1 var(--f-body);color:var(--gold)}
+.tn:has(i.fit) .star{display:inline}
+.tn:hover{background:rgba(196,172,240,.06)}
+.tn:focus-visible{outline:2px solid var(--lav-hi);outline-offset:2px}
+.tfitkey{margin:2px 0 0;font:600 var(--fs-lab)/1.35 var(--f-mono);letter-spacing:var(--ls-lab);text-transform:uppercase;color:var(--gold)}
+/* Inventory: one calm panel, categories as short rows, tools as plain chips */
+.bags{list-style:none;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 28px;padding:22px 24px}
+.bag{display:flex;flex-direction:column;gap:9px}
+.baghd{display:flex;align-items:center;gap:10px}
+.emb{flex:none;display:grid;place-items:center}
+.emb svg{width:18px;height:18px;fill:none;stroke:var(--bc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.baghd h4{margin:0;font:700 var(--fs-md)/1.25 var(--f-title);letter-spacing:.04em;color:var(--hi)}
+.baghd p{margin:1px 0 0;font:400 var(--fs-sm)/1.35 var(--f-body);color:var(--mute)}
+.items{list-style:none;margin:0;padding:0;gap:6px}
+.items li{padding:2px 10px;font-size:var(--fs-xs)}
+/* Achievements: one compact selector row above the detail card */
+.trophy{display:flex;flex-direction:column;gap:14px}
+.tcase{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.tro{width:100%;height:100%;display:flex;align-items:center;gap:9px;padding:8px 12px;margin:0;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--well);color:var(--cream);font:inherit;cursor:pointer;text-align:left}
+.tmed{flex:none;display:grid;place-items:center;width:24px;height:24px}
+.tmed svg{width:22px;height:22px;fill:none;stroke:var(--rc);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tro b{font:600 var(--fs-sm)/1.25 var(--f-body);color:var(--hi);text-wrap:balance}
+.tro:hover{border-color:var(--line-2)}
+.tro:focus-visible{outline:2px solid var(--lav-hi);outline-offset:2px}
+.tro.on,.tn.on{border-color:var(--gold);background:var(--gold-tint);box-shadow:0 0 0 1px var(--gold)}
+.tro.on b,.tn.on .tl{color:var(--gold)}
+/* Certificates: a wrapping grid, every card whole, no sideways scrolling */
+.scroll{height:100%;display:flex;flex-direction:column;gap:5px;padding:14px 16px;color:var(--cream);text-decoration:none;transition:border-color .25s ease}
+.scroll:hover,.scroll:focus-visible{border-color:var(--lav-hi)}
+.scroll img{width:34px;height:34px;border-radius:var(--r-sm);object-fit:cover}
+.scrolls{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.trophy+.rule{margin:20px 0 12px}
+@media (max-width:1000px){.stree{grid-template-columns:1fr}.tmap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 18px}.tfitkey{grid-column:1/-1}.bags{grid-template-columns:repeat(2,minmax(0,1fr))}.tcase{grid-template-columns:repeat(3,minmax(0,1fr))}.scrolls{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.tmap{display:flex;padding:18px 16px 14px;gap:14px}.tgrp{flex-direction:row;flex-wrap:wrap;gap:6px}.tgl{flex-basis:100%;margin:0}.tn{width:auto;gap:7px;padding:5px 11px 5px 9px;border-color:var(--line);border-radius:var(--r-pill);font-size:var(--fs-sm)}.tn .med,.tn .med svg{width:16px;height:16px}
+ .bags{grid-template-columns:1fr;padding:18px 16px;gap:18px}.tcase{grid-template-columns:repeat(2,minmax(0,1fr))}.tro{padding:8px 10px}.scrolls{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.scrolls>li:last-child:nth-child(odd){grid-column:1/-1}.scroll{padding:12px 13px}.scroll .ct{font-size:var(--fs-sm)}}
 
 /* ===== shared recipes, last so they win ===== */
 /* labels: one style for every small capital line on the page */
-.p1,.sph,.ready,.profile dt,.einl,.cyr,.cwhen,.ttier,.ttl span,.scroll .by,.p2h,.try strong{font:600 var(--fs-lab)/1.35 var(--f-mono);letter-spacing:var(--ls-lab);text-transform:uppercase}
+.p1,.sph,.ready,.profile dt,.einl,.cyr,.cwhen,.ttl span,.scroll .by,.p2h,.try strong{font:600 var(--fs-lab)/1.35 var(--f-mono);letter-spacing:var(--ls-lab);text-transform:uppercase}
 .profile dt,.einl,.cyr,.scroll .by{color:var(--mute)}
 .p1,.ready,.p2h,.try strong{font-size:var(--fs-lab-lg)}
 .p1,.sph,.p2h,.try strong{color:var(--cyan)}
 .ready{color:var(--mint-hi)}
 /* ring recipe for medals, nodes, badges and faces: rim, 4px dark gap, 1.5px ring; selected ring is 2px gold */
-.buoy,.cdot,.cjl,.tn .med,.tmed,.tp-med,.tcore,.orc .rn,.port,.profile-top img{box-shadow:0 0 0 4px var(--bg),0 0 0 5.5px var(--ringc,var(--line-2)),0 0 18px var(--glow,transparent)}
-.cst.on .cdot,.tn.on .med,.tro.on .tmed,.orc.lit .rn{box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--gold),0 0 24px rgba(255,210,122,.4)}
+.buoy,.cdot,.cjl,.tp-med,.orc .rn,.port,.profile-top img{box-shadow:0 0 0 4px var(--bg),0 0 0 5.5px var(--ringc,var(--line-2)),0 0 18px var(--glow,transparent)}
+.cst.on .cdot,.orc.lit .rn{box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--gold),0 0 24px rgba(255,210,122,.4)}
 </style>
 </head>
 <body>
@@ -663,21 +708,24 @@ dialog::backdrop{background:rgba(6,4,16,.8);backdrop-filter:blur(3px)}
     <div class="buoy" aria-hidden="true">4</div>
     <header class="stop-head"><h2 id="h-skills">Skills</h2><p class="stop-sub">What I bring to a team, and the tools I use.</p></header>
     <div class="stree">
-      <div class="tmap" role="group" aria-label="Skill tree: pick a skill to see where I earned it">
-        <span class="tsky" aria-hidden="true"></span><svg class="tlines d" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line class="far" x1="34" y1="17" x2="14" y2="7" style="--bc:var(--br-core)"/><line data-s="0" x1="50" y1="90" x2="36" y2="71" style="--bc:var(--br-core)"/><line data-s="1" x1="36" y1="71" x2="23" y2="58" style="--bc:var(--br-core)"/><line data-s="2" x1="23" y1="58" x2="15" y2="43" style="--bc:var(--br-core)"/><line data-s="3" x1="15" y1="43" x2="19" y2="28" style="--bc:var(--br-core)"/><line data-s="4" x1="19" y1="28" x2="34" y2="17" style="--bc:var(--br-core)"/><line class="far" x1="84" y1="38" x2="86" y2="8" style="--bc:var(--br-tech)"/><line data-s="5" x1="50" y1="90" x2="64" y2="71" style="--bc:var(--br-tech)"/><line data-s="6" x1="64" y1="71" x2="77" y2="56" style="--bc:var(--br-tech)"/><line data-s="7" x1="77" y1="56" x2="84" y2="38" style="--bc:var(--br-tech)"/><line class="far" x1="50" y1="34" x2="50" y2="8" style="--bc:var(--br-soft)"/><line data-s="8" x1="50" y1="90" x2="50" y2="57" style="--bc:var(--br-soft)"/><line data-s="9" x1="50" y1="57" x2="50" y2="34" style="--bc:var(--br-soft)"/></svg><svg class="tlines m" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line class="far" x1="26" y1="21" x2="24" y2="7" style="--bc:var(--br-core)"/><line data-s="0" x1="50" y1="93" x2="25" y2="80" style="--bc:var(--br-core)"/><line data-s="1" x1="25" y1="80" x2="16" y2="65" style="--bc:var(--br-core)"/><line data-s="2" x1="16" y1="65" x2="13" y2="50" style="--bc:var(--br-core)"/><line data-s="3" x1="13" y1="50" x2="17" y2="35" style="--bc:var(--br-core)"/><line data-s="4" x1="17" y1="35" x2="26" y2="21" style="--bc:var(--br-core)"/><line class="far" x1="82" y1="45" x2="78" y2="7" style="--bc:var(--br-tech)"/><line data-s="5" x1="50" y1="93" x2="76" y2="79" style="--bc:var(--br-tech)"/><line data-s="6" x1="76" y1="79" x2="85" y2="63" style="--bc:var(--br-tech)"/><line data-s="7" x1="85" y1="63" x2="82" y2="45" style="--bc:var(--br-tech)"/><line class="far" x1="50" y1="41" x2="50" y2="15" style="--bc:var(--br-soft)"/><line data-s="8" x1="50" y1="93" x2="50" y2="63" style="--bc:var(--br-soft)"/><line data-s="9" x1="50" y1="63" x2="50" y2="41" style="--bc:var(--br-soft)"/></svg>
-        <span class="tban" style="--x:14%;--y:4%;--mx:24%;--my:4%;--bc:var(--br-core)"><b>Core production</b><small>5 skills</small></span><span class="tban" style="--x:86%;--y:5%;--mx:78%;--my:4%;--bc:var(--br-tech)"><b>Technical</b><small>3 skills</small></span><span class="tban" style="--x:50%;--y:5%;--mx:50%;--my:12%;--bc:var(--br-soft)"><b>Soft skills</b><small>2 skills</small></span>
-        <span class="tcore" aria-hidden="true"><i></i><i></i><span>Start</span></span>
-        <p class="tfitkey">★ fits your class</p>
-        <button type="button" class="tn on" style="--x:36%;--y:71%;--mx:25%;--my:80%;--bc:var(--br-core)" data-chain="0" aria-pressed="true" aria-controls="skp-0"><span class="med" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="10" r="2.2"/><circle cx="19" cy="10" r="2.2"/><path d="M6.5 20a5.5 5.5 0 0111 0M1.5 19a3.6 3.6 0 015-3.2M22.5 19a3.6 3.6 0 00-5-3.2"/></svg><b class="star">★</b></span><span class="tl">Stakeholder Alignment</span><i data-q="skyborne" hidden></i><i data-q="rcade" hidden></i></button>
-        <button type="button" class="tn" style="--x:23%;--y:58%;--mx:16%;--my:65%;--bc:var(--br-core)" data-chain="0,1" aria-pressed="false" aria-controls="skp-1"><span class="med" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/></svg><b class="star">★</b></span><span class="tl">Sprint Planning</span><i data-q="skyborne" hidden></i></button>
-        <button type="button" class="tn" style="--x:15%;--y:43%;--mx:13%;--my:50%;--bc:var(--br-core)" data-chain="0,1,2" aria-pressed="false" aria-controls="skp-2"><span class="med" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><b class="star">★</b></span><span class="tl">Risk Mitigation</span><i data-q="rcade" hidden></i></button>
-        <button type="button" class="tn" style="--x:19%;--y:28%;--mx:17%;--my:35%;--bc:var(--br-core)" data-chain="0,1,2,3" aria-pressed="false" aria-controls="skp-3"><span class="med" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><b class="star">★</b></span><span class="tl">Cross-TZ Leadership</span><i data-q="skyborne" hidden></i></button>
-        <button type="button" class="tn" style="--x:34%;--y:17%;--mx:26%;--my:21%;--bc:var(--br-core)" data-chain="0,1,2,3,4" aria-pressed="false" aria-controls="skp-4"><span class="med" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg><b class="star">★</b></span><span class="tl">Roadmap Strategy</span><i data-q="skyborne" hidden></i><i data-q="rcade" hidden></i></button>
-        <button type="button" class="tn" style="--x:64%;--y:71%;--mx:76%;--my:79%;--bc:var(--br-tech)" data-chain="5" aria-pressed="false" aria-controls="skp-5"><span class="med" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><b class="star">★</b></span><span class="tl">Engineering Collaboration</span><i data-q="genesis" hidden></i></button>
-        <button type="button" class="tn" style="--x:77%;--y:56%;--mx:85%;--my:63%;--bc:var(--br-tech)" data-chain="5,6" aria-pressed="false" aria-controls="skp-6"><span class="med" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><b class="star">★</b></span><span class="tl">C++ / Python / SQL</span></button>
-        <button type="button" class="tn" style="--x:84%;--y:38%;--mx:82%;--my:45%;--bc:var(--br-tech)" data-chain="5,6,7" aria-pressed="false" aria-controls="skp-7"><span class="med" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 01-14 5.3M4 12a8 8 0 0114-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg><b class="star">★</b></span><span class="tl">CI/CD &amp; Backend Systems</span></button>
-        <button type="button" class="tn" style="--x:50%;--y:57%;--mx:50%;--my:63%;--bc:var(--br-soft)" data-chain="8" aria-pressed="false" aria-controls="skp-8"><span class="med" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h10a2 2 0 012 2v5a2 2 0 01-2 2H9l-4 3v-3H4a2 2 0 01-2-2V6a2 2 0 012-2z"/><path d="M19 9h1a2 2 0 012 2v5a2 2 0 01-2 2h-1v3l-4-3h-3"/></svg><b class="star">★</b></span><span class="tl">Team Communication</span><i data-q="skyborne" hidden></i><i data-q="dastaan" hidden></i></button>
-        <button type="button" class="tn" style="--x:50%;--y:34%;--mx:50%;--my:41%;--bc:var(--br-soft)" data-chain="8,9" aria-pressed="false" aria-controls="skp-9"><span class="med" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M7 21h10M4 7h16M4 7l-3 7a3.5 3.5 0 006 0zM20 7l-3 7a3.5 3.5 0 006 0z"/></svg><b class="star">★</b></span><span class="tl">Conflict Resolution</span><i data-q="dastaan" hidden></i></button>
+      <div class="tmap panel" role="group" aria-label="Skill tree: pick a skill to see where I earned it">
+      <div class="tgrp" style="--bc:var(--br-core)"><p class="label tgl">Core production</p>
+        <button type="button" class="tn on" style="--bc:var(--br-core)" data-chain="0" aria-pressed="true" aria-controls="skp-0"><span class="med" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="10" r="2.2"/><circle cx="19" cy="10" r="2.2"/><path d="M6.5 20a5.5 5.5 0 0111 0M1.5 19a3.6 3.6 0 015-3.2M22.5 19a3.6 3.6 0 00-5-3.2"/></svg></span><span class="tl">Stakeholder Alignment</span><b class="star">★</b><i data-q="skyborne" hidden></i><i data-q="rcade" hidden></i></button>
+        <button type="button" class="tn" style="--bc:var(--br-core)" data-chain="0,1" aria-pressed="false" aria-controls="skp-1"><span class="med" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/></svg></span><span class="tl">Sprint Planning</span><b class="star">★</b><i data-q="skyborne" hidden></i></button>
+        <button type="button" class="tn" style="--bc:var(--br-core)" data-chain="0,1,2" aria-pressed="false" aria-controls="skp-2"><span class="med" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><span class="tl">Risk Mitigation</span><b class="star">★</b><i data-q="rcade" hidden></i></button>
+        <button type="button" class="tn" style="--bc:var(--br-core)" data-chain="0,1,2,3" aria-pressed="false" aria-controls="skp-3"><span class="med" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><span class="tl">Cross-TZ Leadership</span><b class="star">★</b><i data-q="skyborne" hidden></i></button>
+        <button type="button" class="tn" style="--bc:var(--br-core)" data-chain="0,1,2,3,4" aria-pressed="false" aria-controls="skp-4"><span class="med" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="tl">Roadmap Strategy</span><b class="star">★</b><i data-q="skyborne" hidden></i><i data-q="rcade" hidden></i></button>
+      </div>
+      <div class="tgrp" style="--bc:var(--br-soft)"><p class="label tgl">Soft skills</p>
+        <button type="button" class="tn" style="--bc:var(--br-soft)" data-chain="8" aria-pressed="false" aria-controls="skp-8"><span class="med" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h10a2 2 0 012 2v5a2 2 0 01-2 2H9l-4 3v-3H4a2 2 0 01-2-2V6a2 2 0 012-2z"/><path d="M19 9h1a2 2 0 012 2v5a2 2 0 01-2 2h-1v3l-4-3h-3"/></svg></span><span class="tl">Team Communication</span><b class="star">★</b><i data-q="skyborne" hidden></i><i data-q="dastaan" hidden></i></button>
+        <button type="button" class="tn" style="--bc:var(--br-soft)" data-chain="8,9" aria-pressed="false" aria-controls="skp-9"><span class="med" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M7 21h10M4 7h16M4 7l-3 7a3.5 3.5 0 006 0zM20 7l-3 7a3.5 3.5 0 006 0z"/></svg></span><span class="tl">Conflict Resolution</span><b class="star">★</b><i data-q="dastaan" hidden></i></button>
+      </div>
+      <div class="tgrp" style="--bc:var(--br-tech)"><p class="label tgl">Technical</p>
+        <button type="button" class="tn" style="--bc:var(--br-tech)" data-chain="5" aria-pressed="false" aria-controls="skp-5"><span class="med" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></span><span class="tl">Engineering Collaboration</span><b class="star">★</b><i data-q="genesis" hidden></i></button>
+        <button type="button" class="tn" style="--bc:var(--br-tech)" data-chain="5,6" aria-pressed="false" aria-controls="skp-6"><span class="med" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span><span class="tl">C++ / Python / SQL</span><b class="star">★</b></button>
+        <button type="button" class="tn" style="--bc:var(--br-tech)" data-chain="5,6,7" aria-pressed="false" aria-controls="skp-7"><span class="med" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 01-14 5.3M4 12a8 8 0 0114-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></span><span class="tl">CI/CD &amp; Backend Systems</span><b class="star">★</b></button>
+      </div>
+      <p class="tfitkey">★ fits your class</p>
       </div>
       <div class="tinsp panel accent" aria-live="polite">
         <div class="tpanel on" id="skp-0" style="--bc:var(--br-core)"><div class="tp-hd"><span class="tp-med" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="10" r="2.2"/><circle cx="19" cy="10" r="2.2"/><path d="M6.5 20a5.5 5.5 0 0111 0M1.5 19a3.6 3.6 0 015-3.2M22.5 19a3.6 3.6 0 00-5-3.2"/></svg></span><div><p class="tp-br">Core production · 1 of 5</p><h3 class="tp-nm">Stakeholder Alignment</h3><i data-q="skyborne" hidden></i><i data-q="rcade" hidden></i><p class="tp-fit">★ Fits the class you picked</p></div></div><p class="einl">Earned in</p><ul class="tp-q"><li><button type="button" class="tq" data-book="skyborne"><span class="tq-fig"><img src="assets/quests/skyborne-phoenix-flight-still.webp" alt="" width="320" height="180" loading="lazy"></span><span class="tq-txt"><b>Phoenix Flight</b><small>Read the quest ▸</small></span></button></li><li><button type="button" class="tq" data-book="rcade"><span class="tq-fig"><img src="assets/quests/rcade-network-icon.webp" alt="" width="320" height="180" loading="lazy" class="contain"></span><span class="tq-txt"><b>RCADE Network</b><small>Read the quest ▸</small></span></button></li></ul><p class="einl">Also on this branch</p><ul class="tp-sib"><li><button type="button" class="tsib" data-pick="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/></svg>Sprint Planning</button></li><li><button type="button" class="tsib" data-pick="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Risk Mitigation</button></li><li><button type="button" class="tsib" data-pick="3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Cross-TZ Leadership</button></li><li><button type="button" class="tsib" data-pick="4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Roadmap Strategy</button></li></ul></div>
@@ -693,13 +741,13 @@ dialog::backdrop{background:rgba(6,4,16,.8);backdrop-filter:blur(3px)}
       </div>
     </div>
     <h3 class="rule"><span>Inventory · the tools I carry</span></h3>
-    <ul class="bags">
-      <li class="bag panel accent" style="--bc:var(--br-core)"><div class="baghd"><span class="emb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17"/></svg></span><div><h4>PM Toolkit</h4><p>Planning &amp; tracking · 4 items</p></div></div><ul class="items"><li><i aria-hidden="true"></i>Jira</li><li><i aria-hidden="true"></i>Confluence</li><li><i aria-hidden="true"></i>Linear</li><li><i aria-hidden="true"></i>Notion</li></ul></li>
-      <li class="bag panel accent" style="--bc:var(--br-soft)"><div class="baghd"><span class="emb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l6 7-6 11-6-11z"/><path d="M12 3v7"/><circle cx="12" cy="11.5" r="1.5"/></svg></span><div><h4>Design Arsenal</h4><p>Visual collaboration · 3 items</p></div></div><ul class="items"><li><i aria-hidden="true"></i>Figma</li><li><i aria-hidden="true"></i>Miro</li><li><i aria-hidden="true"></i>FigJam</li></ul></li>
-      <li class="bag panel accent" style="--bc:var(--br-tech)"><div class="baghd"><span class="emb"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></span><div><h4>Dev Forge</h4><p>Technical fluency · 5 items</p></div></div><ul class="items"><li><i aria-hidden="true"></i>GitHub</li><li><i aria-hidden="true"></i>CI/CD</li><li><i aria-hidden="true"></i>C++</li><li><i aria-hidden="true"></i>Python</li><li><i aria-hidden="true"></i>SQL</li></ul></li>
-      <li class="bag panel accent" style="--bc:var(--br-strat)"><div class="baghd"><span class="emb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h13v16H7a2 2 0 01-2-2z"/><path d="M5 18a2 2 0 012-2h11M9 8h6"/></svg></span><div><h4>Strategy Grimoire</h4><p>Prioritisation &amp; vision · 4 items</p></div></div><ul class="items"><li><i aria-hidden="true"></i>OKRs</li><li><i aria-hidden="true"></i>RICE</li><li><i aria-hidden="true"></i>MoSCoW</li><li><i aria-hidden="true"></i>Roadmapping</li></ul></li>
-      <li class="bag panel accent" style="--bc:var(--br-agile)"><div class="baghd"><span class="emb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 01-14 5.3M4 12a8 8 0 0114-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></span><div><h4>Agile Mastery</h4><p>Ceremonies &amp; cadence · 4 items</p></div></div><ul class="items"><li><i aria-hidden="true"></i>Scrum</li><li><i aria-hidden="true"></i>Kanban</li><li><i aria-hidden="true"></i>Retros</li><li><i aria-hidden="true"></i>Sprint Planning</li></ul></li>
-      <li class="bag panel accent" style="--bc:var(--br-ops)"><div class="baghd"><span class="emb"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r="1"/><circle cx="18" cy="14" r="1"/></svg></span><div><h4>Game Ops</h4><p>Live production · 4 items</p></div></div><ul class="items"><li><i aria-hidden="true"></i>Live Ops</li><li><i aria-hidden="true"></i>GDD</li><li><i aria-hidden="true"></i>QA Pipeline</li><li><i aria-hidden="true"></i>Dep. Tracking</li></ul></li>
+    <ul class="bags panel">
+      <li class="bag" style="--bc:var(--br-core)"><div class="baghd"><span class="emb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17"/></svg></span><div><h4>PM Toolkit</h4><p>Planning &amp; tracking</p></div></div><ul class="items chips"><li>Jira</li><li>Confluence</li><li>Linear</li><li>Notion</li></ul></li>
+      <li class="bag" style="--bc:var(--br-soft)"><div class="baghd"><span class="emb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l6 7-6 11-6-11z"/><path d="M12 3v7"/><circle cx="12" cy="11.5" r="1.5"/></svg></span><div><h4>Design Arsenal</h4><p>Visual collaboration</p></div></div><ul class="items chips"><li>Figma</li><li>Miro</li><li>FigJam</li></ul></li>
+      <li class="bag" style="--bc:var(--br-tech)"><div class="baghd"><span class="emb"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></span><div><h4>Dev Forge</h4><p>Technical fluency</p></div></div><ul class="items chips"><li>GitHub</li><li>CI/CD</li><li>C++</li><li>Python</li><li>SQL</li></ul></li>
+      <li class="bag" style="--bc:var(--br-strat)"><div class="baghd"><span class="emb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h13v16H7a2 2 0 01-2-2z"/><path d="M5 18a2 2 0 012-2h11M9 8h6"/></svg></span><div><h4>Strategy Grimoire</h4><p>Prioritisation &amp; vision</p></div></div><ul class="items chips"><li>OKRs</li><li>RICE</li><li>MoSCoW</li><li>Roadmapping</li></ul></li>
+      <li class="bag" style="--bc:var(--br-agile)"><div class="baghd"><span class="emb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 01-14 5.3M4 12a8 8 0 0114-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></span><div><h4>Agile Mastery</h4><p>Ceremonies &amp; cadence</p></div></div><ul class="items chips"><li>Scrum</li><li>Kanban</li><li>Retros</li><li>Sprint Planning</li></ul></li>
+      <li class="bag" style="--bc:var(--br-ops)"><div class="baghd"><span class="emb"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r="1"/><circle cx="18" cy="14" r="1"/></svg></span><div><h4>Game Ops</h4><p>Live production</p></div></div><ul class="items chips"><li>Live Ops</li><li>GDD</li><li>QA Pipeline</li><li>Dep. Tracking</li></ul></li>
     </ul>
   </div>
 </section>
@@ -721,7 +769,7 @@ dialog::backdrop{background:rgba(6,4,16,.8);backdrop-filter:blur(3px)}
     <div class="buoy" aria-hidden="true">6</div>
     <header class="stop-head"><h2 id="h-achievements">Achievements</h2><p class="stop-sub">Results, with a team behind every number.</p></header>
     <div class="trophy" data-pickset data-start="0">
-      <ul class="tcase" role="tablist" aria-label="Achievements"><li><button type="button" class="tro" role="tab" id="tro-0" data-pk="0" aria-controls="trp-0" style="--rc:var(--legendary)"><span class="tmed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7z"/><circle cx="12" cy="12" r="3"/><path d="M12 5v4M12 15v4M6 8.5l3.4 2M14.6 13.5l3.4 2M18 8.5l-3.4 2M9.4 13.5L6 15.5"/></svg></span><span class="ttier">Legendary</span><b>Ecosystem Architect</b></button></li><li><button type="button" class="tro" role="tab" id="tro-1" data-pk="1" aria-controls="trp-1" style="--rc:var(--legendary)"><span class="tmed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><span class="ttier">Legendary</span><b>Continental Commander</b></button></li><li><button type="button" class="tro" role="tab" id="tro-2" data-pk="2" aria-controls="trp-2" style="--rc:var(--epic)"><span class="tmed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M9 15l-3-3c1-4 5-9 13-9 0 8-5 12-9 13z"/><circle cx="15" cy="9" r="1.8"/></svg></span><span class="ttier">Epic</span><b>Shipmaster</b></button></li><li><button type="button" class="tro" role="tab" id="tro-3" data-pk="3" aria-controls="trp-3" style="--rc:var(--epic)"><span class="tmed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><span class="ttier">Epic</span><b>Clockwork Producer</b></button></li><li><button type="button" class="tro" role="tab" id="tro-4" data-pk="4" aria-controls="trp-4" style="--rc:var(--epic)"><span class="tmed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span class="ttier">Epic</span><b>Velocity Catalyst</b></button></li><li><button type="button" class="tro" role="tab" id="tro-5" data-pk="5" aria-controls="trp-5" style="--rc:var(--rare)"><span class="tmed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M12 14.5V22M8.5 18.5h7"/></svg></span><span class="ttier">Rare</span><b>Women In Games</b></button></li></ul>
+      <ul class="tcase" role="tablist" aria-label="Achievements"><li><button type="button" class="tro" role="tab" id="tro-0" data-pk="0" aria-controls="trp-0" style="--rc:var(--legendary)"><span class="tmed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7z"/><circle cx="12" cy="12" r="3"/><path d="M12 5v4M12 15v4M6 8.5l3.4 2M14.6 13.5l3.4 2M18 8.5l-3.4 2M9.4 13.5L6 15.5"/></svg></span><span class="ttier sr-only">Legendary</span><b>Ecosystem Architect</b></button></li><li><button type="button" class="tro" role="tab" id="tro-1" data-pk="1" aria-controls="trp-1" style="--rc:var(--legendary)"><span class="tmed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><span class="ttier sr-only">Legendary</span><b>Continental Commander</b></button></li><li><button type="button" class="tro" role="tab" id="tro-2" data-pk="2" aria-controls="trp-2" style="--rc:var(--epic)"><span class="tmed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M9 15l-3-3c1-4 5-9 13-9 0 8-5 12-9 13z"/><circle cx="15" cy="9" r="1.8"/></svg></span><span class="ttier sr-only">Epic</span><b>Shipmaster</b></button></li><li><button type="button" class="tro" role="tab" id="tro-3" data-pk="3" aria-controls="trp-3" style="--rc:var(--epic)"><span class="tmed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><span class="ttier sr-only">Epic</span><b>Clockwork Producer</b></button></li><li><button type="button" class="tro" role="tab" id="tro-4" data-pk="4" aria-controls="trp-4" style="--rc:var(--epic)"><span class="tmed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span class="ttier sr-only">Epic</span><b>Velocity Catalyst</b></button></li><li><button type="button" class="tro" role="tab" id="tro-5" data-pk="5" aria-controls="trp-5" style="--rc:var(--rare)"><span class="tmed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M12 14.5V22M8.5 18.5h7"/></svg></span><span class="ttier sr-only">Rare</span><b>Women In Games</b></button></li></ul>
       <div class="tpanels"><div class="trp panel accent" id="trp-0" data-pp="0" role="tabpanel" aria-labelledby="tro-0" style="--rc:var(--legendary)"><p class="tbig stat lg"><b>$40M+</b><span>ecosystem</span></p><div><p class="ttl"><span>Legendary · unlocked</span></p><h3>Ecosystem Architect</h3><p>Co-owned the production roadmap that drove a $40M+ venture-backed Web3 gaming ecosystem with $50M+ in in-game economic activity.</p></div></div><div class="trp panel accent" id="trp-1" data-pp="1" role="tabpanel" aria-labelledby="tro-1" style="--rc:var(--legendary)" hidden="until-found"><p class="tbig stat lg"><b>4</b><span>continents</span></p><div><p class="ttl"><span>Legendary · unlocked</span></p><h3>Continental Commander</h3><p>Led 50+ person cross-functional teams simultaneously across North America, South America, Europe, and Asia.</p></div></div><div class="trp panel accent" id="trp-2" data-pp="2" role="tabpanel" aria-labelledby="tro-2" style="--rc:var(--epic)" hidden="until-found"><p class="tbig stat lg"><b>700K+</b><span>installs</span></p><div><p class="ttl"><span>Epic · unlocked</span></p><h3>Shipmaster</h3><p>Shipped production milestones across 5 titles totalling 700,000+ installs, spanning AAA, Web3, indie, and simulation genres.</p></div></div><div class="trp panel accent" id="trp-3" data-pp="3" role="tabpanel" aria-labelledby="tro-3" style="--rc:var(--epic)" hidden="until-found"><p class="tbig stat lg"><b>95%</b><span>on time</span></p><div><p class="ttl"><span>Epic · unlocked</span></p><h3>Clockwork Producer</h3><p>Maintained 95% on-time milestone delivery rate across all productions, the result of proactive risk management, not luck.</p></div></div><div class="trp panel accent" id="trp-4" data-pp="4" role="tabpanel" aria-labelledby="tro-4" style="--rc:var(--epic)" hidden="until-found"><p class="tbig stat lg"><b>+30%</b><span>velocity</span></p><div><p class="ttl"><span>Epic · unlocked</span></p><h3>Velocity Catalyst</h3><p>Redesigned sprint workflows and built custom Jira dashboards that increased sprint velocity by 30% and improved pipeline efficiency by 40%.</p></div></div><div class="trp panel accent" id="trp-5" data-pp="5" role="tabpanel" aria-labelledby="tro-5" style="--rc:var(--rare)" hidden="until-found"><p class="tbig stat lg"><b>2024</b><span>ambassador since</span></p><div><p class="ttl"><span>Rare · unlocked</span></p><h3>Women In Games</h3><p>Selected as an International Women in Games Ambassador, advocating for equity, inclusion, and opportunity in the global gaming industry.</p></div></div></div>
     </div>
     <h3 class="rule"><span>Certificates · each one links to its proof</span></h3>
@@ -1028,7 +1076,7 @@ window.__qReady=true;
 })();
 
 /* Skills tree: picking a skill lights its path and shows where it was earned; nothing moves on its own */
-(function(){var M=document.querySelector('.tmap');if(!M)return;var ns=[].slice.call(M.querySelectorAll('.tn')),ps=[].slice.call(document.querySelectorAll('.tpanel')),ls=[].slice.call(document.querySelectorAll('.tlines [data-s]'));
+(function(){var M=document.querySelector('.tmap');if(!M)return;var ps=[].slice.call(document.querySelectorAll('.tpanel')),ns=ps.map(function(p){return M.querySelector('.tn[aria-controls="'+p.id+'"]');}),ls=[].slice.call(document.querySelectorAll('.tlines [data-s]'));
 function pick(i){ns.forEach(function(n,k){n.classList.toggle('on',k===i);n.setAttribute('aria-pressed',k===i?'true':'false');});ps.forEach(function(p,k){p.classList.toggle('on',k===i);});var ch=ns[i].getAttribute('data-chain').split(',');ls.forEach(function(l){l.classList.toggle('lit',ch.indexOf(l.getAttribute('data-s'))>=0);});M.classList.add('picked');}
 var I=document.querySelector('.tinsp'),rm=matchMedia('(prefers-reduced-motion: reduce)');
 function show(){var r=I.getBoundingClientRect();if(r.top>innerHeight-120)I.scrollIntoView({block:'nearest',behavior:rm.matches?'auto':'smooth'});}
